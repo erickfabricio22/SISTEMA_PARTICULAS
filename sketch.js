@@ -1,9 +1,13 @@
 let sp = [];
 let textura;
+let colorlinea;
+
 
 function setup() {
     angleMode(DEGREES);
     createCanvas(windowWidth, windowHeight);
+
+    colorlinea = color(random(0, 150), random(0, 255), random(100, 255));
 
     textura = createGraphics(width, height);
     textura.noStroke();
@@ -29,7 +33,7 @@ function draw() {
     image(textura, 0, 0);
 
     if (sp.length > 1) {
-        stroke('#f6f7f7fc');
+        stroke(colorlinea);
         strokeWeight(1.5);
         noFill();
 
@@ -52,5 +56,13 @@ function draw() {
 }
 
 function mouseClicked() {
-    sp.push(new Particula(mouseX, mouseY));
+    for (let i = 0; i < 40; i++) {
+        let p = new Particula(mouseX, mouseY);
+        p.vel.setMag(random(3, 7)); 
+        sp.push(p);
+    }
+
+    colorlinea = color(random(0, 150), random(0, 255), random(100, 255))
 }
+
+
