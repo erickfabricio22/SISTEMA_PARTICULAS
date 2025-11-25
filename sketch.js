@@ -1,39 +1,56 @@
 let sp = [];
+let textura;
 
-
-function setup(){   
+function setup() {
     angleMode(DEGREES);
-	createCanvas(windowWidth, windowHeight);
+    createCanvas(windowWidth, windowHeight);
 
-}
+    textura = createGraphics(width, height);
+    textura.noStroke();
 
+    for (let x = 0; x < width; x += 4) {
+        for (let y = 0; y < height; y += 4) {
+            let n = noise(x * 0.01, y * 0.01);
 
-function draw(){
-    background(120,10);
+          
+            let c = lerpColor(
+                color('#a1c81665'),
+                color('#c2dde78f'),
+                n
+            );
 
-    for (const [index, particula] of sp.entries()) {
-        particula.update();
-        particula.display();
-        if(particula.estaMuerta){   
-            sp.splice(  index, 1    );
-        
+            textura.fill(c);
+            textura.rect(x, y, 4, 4);
+        }
     }
+}
+
+function draw() {
+    image(textura, 0, 0);
+
+    if (sp.length > 1) {
+        stroke('#f6f7f7fc');
+        strokeWeight(1.5);
+        noFill();
+
+        for (let i = 0; i < sp.length - 1; i++) {
+            line(
+                sp[i].pos.x, sp[i].pos.y,
+                sp[i + 1].pos.x, sp[i + 1].pos.y
+            );
+        }
     }
 
-    let np = new Particula(mouseX, mouseY);
-    sp.push(np);
+    for (let i = sp.length - 1; i >= 0; i--) {
+        let p = sp[i];
+        p.update();
+        p.display();
+        if (p.estaMuerta) sp.splice(i, 1);
+    }
 
-
-
-
+    sp.push(new Particula(mouseX, mouseY));
 }
 
-function mouseClicked(){        
-    let np = new Particula(mouseX, mouseY);
-    sp.push(np);
-    console.log('n particulas   ' + sp.length   );
-    
+function mouseClicked() {
+    sp.push(new Particula(mouseX, mouseY));
 }
-
-
-
